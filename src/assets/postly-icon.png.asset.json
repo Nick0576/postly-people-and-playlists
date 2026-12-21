@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "b1bcb481-1bd8-4d82-9c5f-75c6c80a722a",
-  "project_id": "08b5ea12-7bdf-4b2a-befe-c7c728ad0236",
-  "url": "/__l5e/assets-v1/b1bcb481-1bd8-4d82-9c5f-75c6c80a722a/postly-icon.png",
-  "r2_key": "a/v1/08b5ea12-7bdf-4b2a-befe-c7c728ad0236/b1bcb481-1bd8-4d82-9c5f-75c6c80a722a/postly-icon.png",
-  "original_filename": "postly-icon.png",
-  "size": 996613,
   "content_type": "image/png",
-  "created_at": "2026-09-11T18:00:14Z"
+  "created_at": "2026-09-11T18:00:14Z",
+  "original_filename": "postly-icon.png",
+  "project_id": "6f8c583e-ece5-4e5e-8234-95ad042d603d",
+  "r2_key": "a/v1/6f8c583e-ece5-4e5e-8234-95ad042d603d/b1bcb481-1bd8-4d82-9c5f-75c6c80a722a/postly-icon.png",
+  "size": 996613,
+  "url": "/__l5e/assets-v1/b1bcb481-1bd8-4d82-9c5f-75c6c80a722a/postly-icon.png",
+  "version": 1
 }

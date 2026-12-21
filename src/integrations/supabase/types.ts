@@ -10,16 +10,91 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.2"
   }
   public: {
     Tables: {
+      archived_chats: {
+        Row: {
+          chat_partner_id: string | null
+          created_at: string
+          id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          chat_partner_id?: string | null
+          created_at?: string
+          id?: string
+          user_id?: string | null
+        }
+        Update: {
+          chat_partner_id?: string | null
+          created_at?: string
+          id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archived_chats_chat_partner_id_fkey"
+            columns: ["chat_partner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "archived_chats_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      archived_posts: {
+        Row: {
+          created_at: string
+          id: string
+          post_id: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          post_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          post_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "archived_posts_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "archived_posts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       blocks: {
         Row: {
           blocked_id: string
           blocker_id: string
           created_at: string
         }
+        ComputedFields: never
         Insert: {
           blocked_id: string
           blocker_id: string
@@ -50,16 +125,17 @@ export type Database = {
       button_elements: {
         Row: {
           button_page_id: string | null
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
           link_button_id: string | null
           position: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           button_page_id?: string | null
-          content: Json
+          content: NonNullable<Json>
           created_at?: string
           id?: string
           link_button_id?: string | null
@@ -68,7 +144,7 @@ export type Database = {
         }
         Update: {
           button_page_id?: string | null
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           link_button_id?: string | null
@@ -101,6 +177,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -138,6 +215,7 @@ export type Database = {
           post_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           appearance?: Json | null
           button_page_id?: string | null
@@ -191,6 +269,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           background_path?: string | null
           conversation_id: string
@@ -226,6 +305,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -274,6 +354,7 @@ export type Database = {
           user_id: string
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -304,6 +385,7 @@ export type Database = {
           follower_id: string
           following_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follower_id: string
@@ -338,6 +420,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -367,6 +450,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           group_id: string
           id?: string
@@ -404,6 +488,7 @@ export type Database = {
           post_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment_id?: string | null
           created_at?: string
@@ -449,6 +534,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answers?: number[]
           started_at?: string | null
@@ -482,6 +568,7 @@ export type Database = {
           recipient_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -535,6 +622,7 @@ export type Database = {
           media_url: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -568,6 +656,7 @@ export type Database = {
           viewed_user_id: string
           viewer_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           viewed_at?: string
@@ -603,31 +692,30 @@ export type Database = {
           banner_url: string | null
           bio: string
           chat_bubble_enabled: boolean | null
-          chat_bubble_music_clip_end: number | null
-          chat_bubble_music_clip_start: number | null
           chat_bubble_music_title: string | null
           chat_bubble_music_video_id: string | null
           chat_bubble_text: string | null
           created_at: string
           display_name: string
+          favorite_games: string[] | null
           id: string
           is_online: boolean | null
           last_seen: string | null
           profile_view_history_enabled: boolean | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           banner_url?: string | null
           bio?: string
           chat_bubble_enabled?: boolean | null
-          chat_bubble_music_clip_end?: number | null
-          chat_bubble_music_clip_start?: number | null
           chat_bubble_music_title?: string | null
           chat_bubble_music_video_id?: string | null
           chat_bubble_text?: string | null
           created_at?: string
           display_name?: string
+          favorite_games?: string[] | null
           id: string
           is_online?: boolean | null
           last_seen?: string | null
@@ -639,13 +727,12 @@ export type Database = {
           banner_url?: string | null
           bio?: string
           chat_bubble_enabled?: boolean | null
-          chat_bubble_music_clip_end?: number | null
-          chat_bubble_music_clip_start?: number | null
           chat_bubble_music_title?: string | null
           chat_bubble_music_video_id?: string | null
           chat_bubble_text?: string | null
           created_at?: string
           display_name?: string
+          favorite_games?: string[] | null
           id?: string
           is_online?: boolean | null
           last_seen?: string | null
@@ -664,6 +751,7 @@ export type Database = {
           media_url: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -698,8 +786,6 @@ export type Database = {
     }
     Functions: {
       block_user: { Args: { blocked_user_id: string }; Returns: undefined }
-      is_group_member: { Args: { target_group_id: string }; Returns: boolean }
-      send_love_match_notifications: { Args: { caller_content: string; target_content: string; target_user_id: string }; Returns: undefined }
       unblock_user: { Args: { blocked_user_id: string }; Returns: undefined }
     }
     Enums: {
