@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedArchiveRouteImport } from './routes/_authenticated/archive'
 import { Route as AuthenticatedComposeRouteImport } from './routes/_authenticated/compose'
 import { Route as AuthenticatedCreateGroupRouteImport } from './routes/_authenticated/create-group'
 import { Route as AuthenticatedDonateRouteImport } from './routes/_authenticated/donate'
@@ -24,6 +25,7 @@ import { Route as AuthenticatedButtonPagePageIdRouteImport } from './routes/_aut
 import { Route as AuthenticatedMessagesIndexRouteImport } from './routes/_authenticated/messages.index'
 import { Route as AuthenticatedMessagesUserIdRouteImport } from './routes/_authenticated/messages.$userId'
 import { Route as AuthenticatedPostPostIdRouteImport } from './routes/_authenticated/post.$postId'
+import { Route as AuthenticatedVideoCallUserIdRouteImport } from './routes/_authenticated/video-call.$userId'
 import { Route as AuthenticatedViewButtonPagePageIdRouteImport } from './routes/_authenticated/view-button-page.$pageId'
 import { Route as AuthenticatedMessagesGroupGroupIdRouteImport } from './routes/_authenticated/messages.group.$groupId'
 import { Route as AuthenticatedStoryViewStoryIdRouteImport } from './routes/_authenticated/story.view.$storyId'
@@ -44,6 +46,11 @@ const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedArchiveRoute = AuthenticatedArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedComposeRoute = AuthenticatedComposeRouteImport.update({
   id: '/compose',
@@ -109,6 +116,12 @@ const AuthenticatedPostPostIdRoute = AuthenticatedPostPostIdRouteImport.update({
   path: '/post/$postId',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVideoCallUserIdRoute =
+  AuthenticatedVideoCallUserIdRouteImport.update({
+    id: '/video-call/$userId',
+    path: '/video-call/$userId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedViewButtonPagePageIdRoute =
   AuthenticatedViewButtonPagePageIdRouteImport.update({
     id: '/view-button-page/$pageId',
@@ -149,6 +162,7 @@ const AuthenticatedUUsernameFollowingRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/archive': typeof AuthenticatedArchiveRoute
   '/compose': typeof AuthenticatedComposeRoute
   '/create-group': typeof AuthenticatedCreateGroupRoute
   '/donate': typeof AuthenticatedDonateRoute
@@ -160,6 +174,7 @@ export interface FileRoutesByFullPath {
   '/button-page/$pageId': typeof AuthenticatedButtonPagePageIdRoute
   '/messages/$userId': typeof AuthenticatedMessagesUserIdRoute
   '/post/$postId': typeof AuthenticatedPostPostIdRoute
+  '/video-call/$userId': typeof AuthenticatedVideoCallUserIdRoute
   '/view-button-page/$pageId': typeof AuthenticatedViewButtonPagePageIdRoute
   '/messages/': typeof AuthenticatedMessagesIndexRoute
   '/messages/group/$groupId': typeof AuthenticatedMessagesGroupGroupIdRoute
@@ -171,6 +186,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/archive': typeof AuthenticatedArchiveRoute
   '/compose': typeof AuthenticatedComposeRoute
   '/create-group': typeof AuthenticatedCreateGroupRoute
   '/donate': typeof AuthenticatedDonateRoute
@@ -182,6 +198,7 @@ export interface FileRoutesByTo {
   '/button-page/$pageId': typeof AuthenticatedButtonPagePageIdRoute
   '/messages/$userId': typeof AuthenticatedMessagesUserIdRoute
   '/post/$postId': typeof AuthenticatedPostPostIdRoute
+  '/video-call/$userId': typeof AuthenticatedVideoCallUserIdRoute
   '/view-button-page/$pageId': typeof AuthenticatedViewButtonPagePageIdRoute
   '/messages': typeof AuthenticatedMessagesIndexRoute
   '/messages/group/$groupId': typeof AuthenticatedMessagesGroupGroupIdRoute
@@ -195,6 +212,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/archive': typeof AuthenticatedArchiveRoute
   '/_authenticated/compose': typeof AuthenticatedComposeRoute
   '/_authenticated/create-group': typeof AuthenticatedCreateGroupRoute
   '/_authenticated/donate': typeof AuthenticatedDonateRoute
@@ -206,6 +224,7 @@ export interface FileRoutesById {
   '/_authenticated/button-page/$pageId': typeof AuthenticatedButtonPagePageIdRoute
   '/_authenticated/messages/$userId': typeof AuthenticatedMessagesUserIdRoute
   '/_authenticated/post/$postId': typeof AuthenticatedPostPostIdRoute
+  '/_authenticated/video-call/$userId': typeof AuthenticatedVideoCallUserIdRoute
   '/_authenticated/view-button-page/$pageId': typeof AuthenticatedViewButtonPagePageIdRoute
   '/_authenticated/messages/': typeof AuthenticatedMessagesIndexRoute
   '/_authenticated/messages/group/$groupId': typeof AuthenticatedMessagesGroupGroupIdRoute
@@ -219,6 +238,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/archive'
     | '/compose'
     | '/create-group'
     | '/donate'
@@ -230,6 +250,7 @@ export interface FileRouteTypes {
     | '/button-page/$pageId'
     | '/messages/$userId'
     | '/post/$postId'
+    | '/video-call/$userId'
     | '/view-button-page/$pageId'
     | '/messages/'
     | '/messages/group/$groupId'
@@ -241,6 +262,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/archive'
     | '/compose'
     | '/create-group'
     | '/donate'
@@ -252,6 +274,7 @@ export interface FileRouteTypes {
     | '/button-page/$pageId'
     | '/messages/$userId'
     | '/post/$postId'
+    | '/video-call/$userId'
     | '/view-button-page/$pageId'
     | '/messages'
     | '/messages/group/$groupId'
@@ -264,6 +287,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/archive'
     | '/_authenticated/compose'
     | '/_authenticated/create-group'
     | '/_authenticated/donate'
@@ -275,6 +299,7 @@ export interface FileRouteTypes {
     | '/_authenticated/button-page/$pageId'
     | '/_authenticated/messages/$userId'
     | '/_authenticated/post/$postId'
+    | '/_authenticated/video-call/$userId'
     | '/_authenticated/view-button-page/$pageId'
     | '/_authenticated/messages/'
     | '/_authenticated/messages/group/$groupId'
@@ -312,6 +337,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/archive': {
+      id: '/_authenticated/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof AuthenticatedArchiveRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/compose': {
       id: '/_authenticated/compose'
@@ -397,6 +429,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPostPostIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/video-call/$userId': {
+      id: '/_authenticated/video-call/$userId'
+      path: '/video-call/$userId'
+      fullPath: '/video-call/$userId'
+      preLoaderRoute: typeof AuthenticatedVideoCallUserIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/view-button-page/$pageId': {
       id: '/_authenticated/view-button-page/$pageId'
       path: '/view-button-page/$pageId'
@@ -454,6 +493,7 @@ const AuthenticatedStoryRouteWithChildren =
   AuthenticatedStoryRoute._addFileChildren(AuthenticatedStoryRouteChildren)
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedArchiveRoute: typeof AuthenticatedArchiveRoute
   AuthenticatedComposeRoute: typeof AuthenticatedComposeRoute
   AuthenticatedCreateGroupRoute: typeof AuthenticatedCreateGroupRoute
   AuthenticatedDonateRoute: typeof AuthenticatedDonateRoute
@@ -465,6 +505,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedButtonPagePageIdRoute: typeof AuthenticatedButtonPagePageIdRoute
   AuthenticatedMessagesUserIdRoute: typeof AuthenticatedMessagesUserIdRoute
   AuthenticatedPostPostIdRoute: typeof AuthenticatedPostPostIdRoute
+  AuthenticatedVideoCallUserIdRoute: typeof AuthenticatedVideoCallUserIdRoute
   AuthenticatedViewButtonPagePageIdRoute: typeof AuthenticatedViewButtonPagePageIdRoute
   AuthenticatedMessagesIndexRoute: typeof AuthenticatedMessagesIndexRoute
   AuthenticatedMessagesGroupGroupIdRoute: typeof AuthenticatedMessagesGroupGroupIdRoute
@@ -474,6 +515,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedArchiveRoute: AuthenticatedArchiveRoute,
   AuthenticatedComposeRoute: AuthenticatedComposeRoute,
   AuthenticatedCreateGroupRoute: AuthenticatedCreateGroupRoute,
   AuthenticatedDonateRoute: AuthenticatedDonateRoute,
@@ -485,6 +527,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedButtonPagePageIdRoute: AuthenticatedButtonPagePageIdRoute,
   AuthenticatedMessagesUserIdRoute: AuthenticatedMessagesUserIdRoute,
   AuthenticatedPostPostIdRoute: AuthenticatedPostPostIdRoute,
+  AuthenticatedVideoCallUserIdRoute: AuthenticatedVideoCallUserIdRoute,
   AuthenticatedViewButtonPagePageIdRoute:
     AuthenticatedViewButtonPagePageIdRoute,
   AuthenticatedMessagesIndexRoute: AuthenticatedMessagesIndexRoute,
