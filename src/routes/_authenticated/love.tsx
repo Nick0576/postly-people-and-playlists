@@ -143,7 +143,10 @@ function Love() {
 
           // Uses the SECURITY DEFINER RPC: verifies mutual-follow and writes
           // both sides of the conversation without allowing message forgery.
-          await supabase.rpc("send_love_match_notifications", {
+          await (supabase.rpc as unknown as (
+            name: "send_love_match_notifications",
+            args: { target_user_id: string; caller_content: string; target_content: string },
+          ) => ReturnType<typeof supabase.rpc>)("send_love_match_notifications", {
             target_user_id: match.profile.id,
             caller_content: `Love Mode: You are ${score}% compatible with @${myName}! 💕`,
             target_content: `Love Mode: You are ${score}% compatible with @${theirName}! 💕`,

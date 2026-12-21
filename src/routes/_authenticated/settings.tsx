@@ -131,12 +131,12 @@ function SettingsPage() {
           // Music-clip columns are added by migration
           // 20260917_add_music_clip_to_profiles.sql; only send them once the
           // migration has been applied (detected at profile load).
-          ...(hasClipColumnsRef.current
+          ...((hasClipColumnsRef.current
             ? {
                 chat_bubble_music_clip_start: chatBubbleMusicClipStart,
                 chat_bubble_music_clip_end: chatBubbleMusicClipEnd,
               }
-            : {}),
+            : {}) as Record<string, number | null>),
         })
         .eq("id", me.id);
       

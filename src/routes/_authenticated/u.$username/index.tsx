@@ -122,9 +122,10 @@ function ProfilePage() {
 
   const archivePost = useMutation({
     mutationFn: async (postId: string) => {
+      if (!data) return;
       const { error } = await supabase
         .from("archived_posts")
-        .insert({ user_id: data?.me, post_id: postId });
+        .insert({ user_id: data.me, post_id: postId });
       if (error) throw error;
     },
     onSuccess: () => {

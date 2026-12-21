@@ -28,6 +28,7 @@ export const Route = createFileRoute("/_authenticated/messages/$userId")({
 });
 
 function Chat() {
+  const navigate = useNavigate();
   const { userId } = Route.useParams();
   const qc = useQueryClient();
   const [text, setText] = useState("");

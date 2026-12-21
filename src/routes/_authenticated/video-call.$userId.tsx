@@ -58,9 +58,11 @@ function VideoCall() {
 
       // Handle remote stream
       pc.ontrack = (event) => {
-        setRemoteStream(event.streams[0]);
+        const remoteStream = event.streams[0];
+        if (!remoteStream) return;
+        setRemoteStream(remoteStream);
         if (remoteVideoRef.current) {
-          remoteVideoRef.current.srcObject = event.streams[0];
+          remoteVideoRef.current.srcObject = remoteStream;
         }
       };
 
