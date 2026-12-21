@@ -2,12 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { Home, Search, PlusSquare, MessageSquare, Settings, RefreshCw, Bot, X, Archive, ChevronRight, ChevronLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState, useRef } from "react";
-import icon from "@/assets/postly-icon.png.asset.json";
 import { AccountSwitcher } from "@/components/AccountSwitcher";
 import { Button } from "@/components/ui/button";
 
 const mainItems = [
-  { to: "/feed", label: "Home", Icon: Home },
+  { to: "/love-continuation-protests", label: "Love Continuation Protests", Icon: Home },
   { to: "/search", label: "Search", Icon: Search },
   { to: "/compose", label: "Post", Icon: PlusSquare },
   { to: "/messages", label: "Chat", Icon: MessageSquare },
@@ -71,7 +70,7 @@ export function AppShell({ title, children, headerAction }: { title: ReactNode; 
         </div>
       )}
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b bg-background/90 px-4 py-3 backdrop-blur">
-        <img src={icon.url} alt="Postly" className="h-8 w-8 rounded-lg" />
+        <img src="/favicon.png" alt="Postly" className="h-8 w-8 rounded-lg" />
         <h1 className="text-lg font-bold flex-1">{title}</h1>
         {headerAction}
         <AccountSwitcher />

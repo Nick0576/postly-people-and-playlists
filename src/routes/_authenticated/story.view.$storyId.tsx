@@ -52,7 +52,7 @@ function StoryViewer() {
     },
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["stories"] });
-      navigate({ to: "/feed" });
+      navigate({ to: "/love-continuation-protests" });
     },
   });
 
@@ -72,7 +72,7 @@ function StoryViewer() {
     return (
       <div className="fixed inset-0 bg-black flex items-center justify-center">
         <p className="text-white">Story not found or expired</p>
-        <Button onClick={() => navigate({ to: "/feed" })} className="absolute top-4 right-4">
+        <Button onClick={() => navigate({ to: "/love-continuation-protests" })} className="absolute top-4 right-4">
           <X className="h-5 w-5" />
         </Button>
       </div>
@@ -107,7 +107,7 @@ function StoryViewer() {
               <Trash2 className="h-5 w-5 text-white" />
             </Button>
           )}
-          <Button variant="ghost" size="icon" onClick={() => navigate({ to: "/feed" })}>
+          <Button variant="ghost" size="icon" onClick={() => navigate({ to: "/love-continuation-protests" })}>
             <X className="h-6 w-6 text-white" />
           </Button>
         </div>

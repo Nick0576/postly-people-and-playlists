@@ -86,10 +86,9 @@ function VideoCall() {
     }
   }
 
-  function sendSignal(data: any) {
+  function sendSignal(_data: any) {
     // Send signaling data through Supabase real-time
     // This is a simplified version - you'd need to implement proper signaling
-    console.log('Sending signal:', data);
   }
 
   function cleanup() {

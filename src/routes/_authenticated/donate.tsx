@@ -29,7 +29,13 @@ function Donate() {
         <Button
           asChild
           size="lg"
-          onClick={() => window.open("https://zappfiles.com/r/rK5zOMxn5MAnweARKJVOVQ", "_blank")}
+          onClick={() =>
+            window.open(
+              "https://zappfiles.com/r/rK5zOMxn5MAnweARKJVOVQ",
+              "_blank",
+              "noopener,noreferrer",
+            )
+          }
         >
           <span className="flex items-center gap-2">
             <ExternalLink className="h-5 w-5" />

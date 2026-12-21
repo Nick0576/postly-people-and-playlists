@@ -92,7 +92,7 @@ function Compose() {
       }
       
       toast.success("Posted");
-      void navigate({ to: "/feed" });
+      void navigate({ to: "/love-continuation-protests" });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Could not post");
     } finally {

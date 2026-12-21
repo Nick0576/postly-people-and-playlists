@@ -92,15 +92,6 @@ function Love() {
   const mutualStarted = (data?.matches?.length ?? 0) > 0; // Has any mutual followers
   const showProfilePictures = currentUserStarted && mutualStarted;
   const firstMatch = data?.matches?.[0]; // Just use first match regardless of started_at
-  
-  console.log('Love Mode debug:', {
-    currentUserStarted,
-    mutualStarted,
-    showProfilePictures,
-    mine: data?.mine,
-    matches: data?.matches,
-    firstMatch
-  });
 
   async function startLoveMode() {
     if (!data) return;

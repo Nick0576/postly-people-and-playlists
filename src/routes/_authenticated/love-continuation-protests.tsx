@@ -2,7 +2,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useInfiniteQuery, useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { AppShell } from "@/components/AppShell";
-import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { PostCard } from "@/components/PostCard";
 import { Avatar } from "@/components/Media";
 import { Button } from "@/components/ui/button";
@@ -13,19 +12,19 @@ import { applyTheme, getTheme } from "@/lib/theme";
 
 const PAGE = 10;
 
-export const Route = createFileRoute("/_authenticated/feed")({
+export const Route = createFileRoute("/_authenticated/love-continuation-protests")({
   head: () => ({
     meta: [
-      { title: "Home Feed — Postly" },
+      { title: "Love Continuation Protests — Postly" },
       { name: "description", content: "See the latest posts from people you follow on Postly." },
-      { property: "og:title", content: "Home Feed — Postly" },
+      { property: "og:title", content: "Love Continuation Protests — Postly" },
       { property: "og:description", content: "See the latest posts on Postly." },
     ],
   }),
-  component: Feed,
+  component: LoveContinuationProtests,
 });
 
-function Feed() {
+function LoveContinuationProtests() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [me, setMe] = useState<string | null>(null);
@@ -117,51 +116,31 @@ function Feed() {
   const togglePin = useMutation({
     mutationFn: async ({ postId, isPinned }: { postId: string; isPinned: boolean }) => {
       const uid = await currentUserId();
-      console.log("Toggle pin called:", { postId, isPinned, uid });
-      try {
-        if (isPinned) {
-          console.log("Unpinning post:", postId);
-          const { error } = await supabase
-            .from("posts")
-            .update({ is_pinned: false })
-            .eq("id", postId)
-            .eq("user_id", uid);
-          if (error) {
-            console.error("Failed to unpin:", error);
-            throw error;
-          }
-          console.log("Post unpinned successfully");
-        } else {
-          console.log("Pinning post:", postId);
-          // First unpin any existing pinned post for this user
-          await supabase
-            .from("posts")
-            .update({ is_pinned: false })
-            .eq("user_id", uid)
-            .eq("is_pinned", true);
-          // Then pin the new post
-          const { error } = await supabase
-            .from("posts")
-            .update({ is_pinned: true })
-            .eq("id", postId)
-            .eq("user_id", uid);
-          if (error) {
-            console.error("Failed to pin:", error);
-            throw error;
-          }
-          console.log("Post pinned successfully");
-        }
-      } catch (e) {
-        console.error("Error in togglePin:", e);
-        throw e;
+      if (isPinned) {
+        const { error } = await supabase
+          .from("posts")
+          .update({ is_pinned: false })
+          .eq("id", postId)
+          .eq("user_id", uid);
+        if (error) throw error;
+      } else {
+        // First unpin any existing pinned post for this user
+        await supabase
+          .from("posts")
+          .update({ is_pinned: false })
+          .eq("user_id", uid)
+          .eq("is_pinned", true);
+        // Then pin the new post
+        const { error } = await supabase
+          .from("posts")
+          .update({ is_pinned: true })
+          .eq("id", postId)
+          .eq("user_id", uid);
+        if (error) throw error;
       }
     },
-    onSuccess: () => {
-      console.log("Pin mutation succeeded, invalidating queries");
-      void qc.invalidateQueries({ queryKey: ["feed"] });
-    },
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["feed"] }),
     onError: (error) => {
-      console.error("Pin mutation failed:", error);
       alert("Failed to pin post: " + (error instanceof Error ? error.message : String(error)));
     },
   });
@@ -216,8 +195,7 @@ function Feed() {
   });
 
   return (
-    <AppShell title="Postly">
-      <AnnouncementBanner />
+    <AppShell title="Love Continuation Protests">
       <div className="space-y-4">
         {/* Stories Section */}
         {stories && stories.length > 0 && (

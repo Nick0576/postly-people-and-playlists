@@ -51,7 +51,7 @@ function StoryCreate() {
       const media_url = file ? await uploadMedia(file) : null;
       await createStory(text, media_url, mediaType);
       toast.success("Story created");
-      navigate({ to: "/feed" });
+      navigate({ to: "/love-continuation-protests" });
     } catch (e) {
       console.error(e);
       toast.error("Failed to create story");

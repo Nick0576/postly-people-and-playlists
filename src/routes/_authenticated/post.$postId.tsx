@@ -62,7 +62,7 @@ function PostPage() {
     onSuccess: () => {
       toast.success("Post deleted");
       void qc.invalidateQueries({ queryKey: ["feed"] });
-      void navigate({ to: "/feed" });
+      void navigate({ to: "/love-continuation-protests" });
     },
   });
 

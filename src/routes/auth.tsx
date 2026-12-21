@@ -4,7 +4,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import icon from "@/assets/postly-icon.png.asset.json";
 import {
   getStoredAccounts,
   saveStoredAccounts,
@@ -79,7 +78,7 @@ function Auth() {
           setActiveAccountId(account.id);
         }
         
-        void navigate({ to: "/feed" });
+        void navigate({ to: "/love-continuation-protests" });
       } else if (mode === "signup") {
         const clean = username.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
         if (clean.length < 3) throw new Error("Username needs at least 3 letters or numbers.");
@@ -87,7 +86,7 @@ function Auth() {
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/feed`,
+            emailRedirectTo: `${window.location.origin}/love-continuation-protests`,
             data: { username: clean, display_name: clean },
           },
         });
@@ -112,7 +111,7 @@ function Auth() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border p-6 shadow-soft">
         <div className="flex flex-col items-center gap-2">
-          <img src={icon.url} alt="Postly" className="h-14 w-14 rounded-2xl" />
+          <img src="/favicon.png" alt="Postly" className="h-14 w-14 rounded-2xl" />
           <h1 className="text-xl font-bold">
             {mode === "login" ? "Log in" : mode === "signup" ? "Create account" : "Reset password"}
           </h1>

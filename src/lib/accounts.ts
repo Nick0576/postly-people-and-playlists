@@ -6,7 +6,6 @@ const ACTIVE_ACCOUNT_KEY = "postly-active-account";
 export interface StoredAccount {
   id: string;
   email: string;
-  password?: string;
   access_token: string;
   refresh_token: string;
   display_name: string;
@@ -56,7 +55,6 @@ export async function addAccount(email: string, password: string): Promise<Store
   const account: StoredAccount = {
     id: session.user.id,
     email: session.user.email || email,
-    password: password,
     access_token: session.access_token,
     refresh_token: session.refresh_token,
     display_name: profile?.display_name || "",
@@ -81,7 +79,7 @@ export async function addAccount(email: string, password: string): Promise<Store
   return account;
 }
 
-export async function switchAccount(accountId: string, password?: string): Promise<void> {
+export async function switchAccount(accountId: string): Promise<void> {
   const accounts = getStoredAccounts();
   const account = accounts.find(a => a.id === accountId);
   if (!account) throw new Error("Account not found");
@@ -89,70 +87,31 @@ export async function switchAccount(accountId: string, password?: string): Promi
   // Sign out current session
   await supabase.auth.signOut();
 
-  // If account has stored password, use it
-  if (account.password) {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: account.email,
-      password: account.password,
-    });
+  // Restore the stored session. Passwords are never persisted, so an expired
+  // refresh token requires removing and re-adding the account.
+  const { data, error } = await supabase.auth.setSession({
+    access_token: account.access_token,
+    refresh_token: account.refresh_token,
+  });
 
-    if (error) {
-      console.error("Sign in error:", error);
-      throw new Error(`Failed to switch account: ${error.message}. Please remove and re-add this account.`);
-    }
-
-    const session = data.session;
-    if (!session) throw new Error("No session returned");
-
-    // Verify the session is valid by checking the user
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user || user.id !== accountId) {
-      throw new Error("Session verification failed");
-    }
-
-    // Update stored account with fresh tokens
-    account.access_token = session.access_token;
-    account.refresh_token = session.refresh_token;
-    
-    const updatedAccounts = accounts.map(a => 
-      a.id === accountId ? account : a
+  if (error || !data.session) {
+    console.error("Switch account error:", error);
+    throw new Error(
+      "Failed to switch account. Your saved session has expired; please remove and re-add this account.",
     );
-    saveStoredAccounts(updatedAccounts);
-  } else if (password) {
-    // Use provided password
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: account.email,
-      password: password,
-    });
-
-    if (error) {
-      console.error("Sign in error:", error);
-      throw new Error(`Failed to switch account: ${error.message}.`);
-    }
-
-    const session = data.session;
-    if (!session) throw new Error("No session returned");
-
-    // Verify the session is valid by checking the user
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user || user.id !== accountId) {
-      throw new Error("Session verification failed");
-    }
-
-    // Update stored account with fresh tokens and save password
-    account.access_token = session.access_token;
-    account.refresh_token = session.refresh_token;
-    account.password = password;
-    
-    const updatedAccounts = accounts.map(a => 
-      a.id === accountId ? account : a
-    );
-    saveStoredAccounts(updatedAccounts);
-  } else {
-    // No password available, throw error to prompt user
-    throw new Error("PASSWORD_REQUIRED");
   }
 
+  // Verify the session is valid by checking the user
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user || user.id !== accountId) {
+    throw new Error("Session verification failed");
+  }
+
+  // Update stored account with fresh tokens
+  account.access_token = data.session.access_token;
+  account.refresh_token = data.session.refresh_token;
+
+  saveStoredAccounts(accounts.map(a => (a.id === accountId ? account : a)));
   setActiveAccountId(accountId);
 }
 

@@ -16,8 +16,8 @@ import { Route as AuthenticatedArchiveRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedComposeRouteImport } from './routes/_authenticated/compose'
 import { Route as AuthenticatedCreateGroupRouteImport } from './routes/_authenticated/create-group'
 import { Route as AuthenticatedDonateRouteImport } from './routes/_authenticated/donate'
-import { Route as AuthenticatedFeedRouteImport } from './routes/_authenticated/feed'
 import { Route as AuthenticatedLoveRouteImport } from './routes/_authenticated/love'
+import { Route as AuthenticatedLoveContinuationProtestsRouteImport } from './routes/_authenticated/love-continuation-protests'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedStoryRouteImport } from './routes/_authenticated/story'
@@ -68,16 +68,17 @@ const AuthenticatedDonateRoute = AuthenticatedDonateRouteImport.update({
   path: '/donate',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedFeedRoute = AuthenticatedFeedRouteImport.update({
-  id: '/feed',
-  path: '/feed',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedLoveRoute = AuthenticatedLoveRouteImport.update({
   id: '/love',
   path: '/love',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedLoveContinuationProtestsRoute =
+  AuthenticatedLoveContinuationProtestsRouteImport.update({
+    id: '/love-continuation-protests',
+    path: '/love-continuation-protests',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSearchRoute = AuthenticatedSearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -166,8 +167,8 @@ export interface FileRoutesByFullPath {
   '/compose': typeof AuthenticatedComposeRoute
   '/create-group': typeof AuthenticatedCreateGroupRoute
   '/donate': typeof AuthenticatedDonateRoute
-  '/feed': typeof AuthenticatedFeedRoute
   '/love': typeof AuthenticatedLoveRoute
+  '/love-continuation-protests': typeof AuthenticatedLoveContinuationProtestsRoute
   '/search': typeof AuthenticatedSearchRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/story': typeof AuthenticatedStoryRouteWithChildren
@@ -190,8 +191,8 @@ export interface FileRoutesByTo {
   '/compose': typeof AuthenticatedComposeRoute
   '/create-group': typeof AuthenticatedCreateGroupRoute
   '/donate': typeof AuthenticatedDonateRoute
-  '/feed': typeof AuthenticatedFeedRoute
   '/love': typeof AuthenticatedLoveRoute
+  '/love-continuation-protests': typeof AuthenticatedLoveContinuationProtestsRoute
   '/search': typeof AuthenticatedSearchRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/story': typeof AuthenticatedStoryRouteWithChildren
@@ -216,8 +217,8 @@ export interface FileRoutesById {
   '/_authenticated/compose': typeof AuthenticatedComposeRoute
   '/_authenticated/create-group': typeof AuthenticatedCreateGroupRoute
   '/_authenticated/donate': typeof AuthenticatedDonateRoute
-  '/_authenticated/feed': typeof AuthenticatedFeedRoute
   '/_authenticated/love': typeof AuthenticatedLoveRoute
+  '/_authenticated/love-continuation-protests': typeof AuthenticatedLoveContinuationProtestsRoute
   '/_authenticated/search': typeof AuthenticatedSearchRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/story': typeof AuthenticatedStoryRouteWithChildren
@@ -242,8 +243,8 @@ export interface FileRouteTypes {
     | '/compose'
     | '/create-group'
     | '/donate'
-    | '/feed'
     | '/love'
+    | '/love-continuation-protests'
     | '/search'
     | '/settings'
     | '/story'
@@ -266,8 +267,8 @@ export interface FileRouteTypes {
     | '/compose'
     | '/create-group'
     | '/donate'
-    | '/feed'
     | '/love'
+    | '/love-continuation-protests'
     | '/search'
     | '/settings'
     | '/story'
@@ -291,8 +292,8 @@ export interface FileRouteTypes {
     | '/_authenticated/compose'
     | '/_authenticated/create-group'
     | '/_authenticated/donate'
-    | '/_authenticated/feed'
     | '/_authenticated/love'
+    | '/_authenticated/love-continuation-protests'
     | '/_authenticated/search'
     | '/_authenticated/settings'
     | '/_authenticated/story'
@@ -366,18 +367,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDonateRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/feed': {
-      id: '/_authenticated/feed'
-      path: '/feed'
-      fullPath: '/feed'
-      preLoaderRoute: typeof AuthenticatedFeedRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/love': {
       id: '/_authenticated/love'
       path: '/love'
       fullPath: '/love'
       preLoaderRoute: typeof AuthenticatedLoveRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/love-continuation-protests': {
+      id: '/_authenticated/love-continuation-protests'
+      path: '/love-continuation-protests'
+      fullPath: '/love-continuation-protests'
+      preLoaderRoute: typeof AuthenticatedLoveContinuationProtestsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/search': {
@@ -497,8 +498,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedComposeRoute: typeof AuthenticatedComposeRoute
   AuthenticatedCreateGroupRoute: typeof AuthenticatedCreateGroupRoute
   AuthenticatedDonateRoute: typeof AuthenticatedDonateRoute
-  AuthenticatedFeedRoute: typeof AuthenticatedFeedRoute
   AuthenticatedLoveRoute: typeof AuthenticatedLoveRoute
+  AuthenticatedLoveContinuationProtestsRoute: typeof AuthenticatedLoveContinuationProtestsRoute
   AuthenticatedSearchRoute: typeof AuthenticatedSearchRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedStoryRoute: typeof AuthenticatedStoryRouteWithChildren
@@ -519,8 +520,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedComposeRoute: AuthenticatedComposeRoute,
   AuthenticatedCreateGroupRoute: AuthenticatedCreateGroupRoute,
   AuthenticatedDonateRoute: AuthenticatedDonateRoute,
-  AuthenticatedFeedRoute: AuthenticatedFeedRoute,
   AuthenticatedLoveRoute: AuthenticatedLoveRoute,
+  AuthenticatedLoveContinuationProtestsRoute:
+    AuthenticatedLoveContinuationProtestsRoute,
   AuthenticatedSearchRoute: AuthenticatedSearchRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedStoryRoute: AuthenticatedStoryRouteWithChildren,

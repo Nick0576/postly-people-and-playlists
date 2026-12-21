@@ -419,7 +419,7 @@ function ButtonPageEditor() {
             {busy ? "Saving..." : "Save Page"}
           </Button>
           <Button variant="outline" asChild>
-            <Link to="/feed">Cancel</Link>
+            <Link to="/love-continuation-protests">Cancel</Link>
           </Button>
         </div>
       </div>

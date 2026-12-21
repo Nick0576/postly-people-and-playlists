@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { applyTheme, getTheme } from "@/lib/theme";
-import icon from "@/assets/postly-icon.png.asset.json";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -28,13 +27,13 @@ function Landing() {
   useEffect(() => {
     applyTheme(getTheme());
     void supabase.auth.getSession().then(({ data }) => {
-      if (data.session) window.location.replace("/feed");
+      if (data.session) window.location.replace("/love-continuation-protests");
     });
   }, []);
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-gradient-brand px-6 text-center">
-      <img src={icon.url} alt="Postly logo" className="h-24 w-24 rounded-3xl shadow-soft" />
+      <img src="/favicon.png" alt="Postly logo" className="h-24 w-24 rounded-3xl shadow-soft" />
       <div>
         <h1 className="text-4xl font-extrabold text-white">Postly</h1>
         <p className="mt-2 max-w-sm text-white/85">

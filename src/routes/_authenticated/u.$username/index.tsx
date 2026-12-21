@@ -230,17 +230,14 @@ function ProfilePage() {
 
   const saveFavoriteGames = useMutation({
     mutationFn: async (games: string[]) => {
-      console.log("Saving favorite games:", games);
       if (!data) return;
       const { error } = await supabase
         .from("profiles")
         .update({ favorite_games: games })
         .eq("id", data.me);
-      console.log("Save error:", error);
       if (error) throw error;
     },
     onSuccess: () => {
-      console.log("Save successful");
       void qc.invalidateQueries({ queryKey: ["profile", username] });
       setEditingGames(false);
     },
@@ -739,7 +736,13 @@ function FavoriteSongs({ userId, isOwner }: { userId: string; isOwner: boolean }
                 variant="outline"
                 size="sm"
                 className="w-full"
-                onClick={() => window.open("https://drive.google.com/file/d/13bZbdTY6SJlwkL74yzBvWNZAFvQ1k27L/view?usp=drivesdk", "_blank")}
+                onClick={() =>
+                  window.open(
+                    "https://drive.google.com/file/d/13bZbdTY6SJlwkL74yzBvWNZAFvQ1k27L/view?usp=drivesdk",
+                    "_blank",
+                    "noopener,noreferrer",
+                  )
+                }
               >
                 <ExternalLink className="h-4 w-4" />
                 Play full song in TipTop Music
