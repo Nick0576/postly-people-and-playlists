@@ -15,9 +15,9 @@ import { applyTheme, getTheme, setTheme, type Theme } from "@/lib/theme";
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
     meta: [
-      { title: "Settings — Postly" },
-      { name: "description", content: "Edit your Postly profile, switch theme and donate a file." },
-      { property: "og:title", content: "Settings — Postly" },
+      { title: "Settings — Love Continuation" },
+      { name: "description", content: "Edit your Love Continuation profile, switch theme and donate a file." },
+      { property: "og:title", content: "Settings — Love Continuation" },
       { property: "og:description", content: "Edit your profile, switch theme and donate a file." },
     ],
   }),

@@ -12,9 +12,9 @@ import { applyTheme, getTheme } from "@/lib/theme";
 export const Route = createFileRoute("/_authenticated/archive")({
   head: () => ({
     meta: [
-      { title: "Archive — Postly" },
+      { title: "Archive — Love Continuation" },
       { name: "description", content: "View your archived chats and posts." },
-      { property: "og:title", content: "Archive — Postly" },
+      { property: "og:title", content: "Archive — Love Continuation" },
       { property: "og:description", content: "View your archive." },
     ],
   }),

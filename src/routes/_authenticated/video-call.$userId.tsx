@@ -10,9 +10,9 @@ import { applyTheme, getTheme } from "@/lib/theme";
 export const Route = createFileRoute("/_authenticated/video-call/$userId")({
   head: () => ({
     meta: [
-      { title: "Video Call — Postly" },
+      { title: "Video Call — Love Continuation" },
       { name: "description", content: "Video call with your friends." },
-      { property: "og:title", content: "Video Call — Postly" },
+      { property: "og:title", content: "Video Call — Love Continuation" },
       { property: "og:description", content: "Video call." },
     ],
   }),

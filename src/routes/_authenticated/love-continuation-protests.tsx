@@ -15,10 +15,10 @@ const PAGE = 10;
 export const Route = createFileRoute("/_authenticated/love-continuation-protests")({
   head: () => ({
     meta: [
-      { title: "Love Continuation Protests — Postly" },
-      { name: "description", content: "See the latest posts from people you follow on Postly." },
-      { property: "og:title", content: "Love Continuation Protests — Postly" },
-      { property: "og:description", content: "See the latest posts on Postly." },
+      { title: "Love Continuation Protests — Love Continuation" },
+      { name: "description", content: "See the latest posts from people you follow on Love Continuation." },
+      { property: "og:title", content: "Love Continuation Protests — Love Continuation" },
+      { property: "og:description", content: "See the latest posts on Love Continuation." },
     ],
   }),
   component: LoveContinuationProtests,

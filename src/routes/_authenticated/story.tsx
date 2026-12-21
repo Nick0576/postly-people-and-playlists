@@ -12,10 +12,10 @@ import { applyTheme, getTheme } from "@/lib/theme";
 export const Route = createFileRoute("/_authenticated/story")({
   head: () => ({
     meta: [
-      { title: "New Story — Postly" },
-      { name: "description", content: "Create a story on Postly." },
-      { property: "og:title", content: "New Story — Postly" },
-      { property: "og:description", content: "Create a story on Postly." },
+      { title: "New Story — Love Continuation" },
+      { name: "description", content: "Create a story on Love Continuation." },
+      { property: "og:title", content: "New Story — Love Continuation" },
+      { property: "og:description", content: "Create a story on Love Continuation." },
     ],
   }),
   component: StoryCreate,

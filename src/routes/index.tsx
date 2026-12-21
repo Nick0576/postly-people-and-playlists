@@ -7,16 +7,16 @@ export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Postly — Share posts, chat, connect" },
+      { title: "Love Continuation — Share posts, chat, connect" },
       {
         name: "description",
         content:
-          "Postly is a simple social app: post with photos, follow friends, comment in threads and chat in real time.",
+          "Love Continuation is a simple social app: post with photos, follow friends, comment in threads and chat in real time.",
       },
-      { property: "og:title", content: "Postly — Share posts, chat, connect" },
+      { property: "og:title", content: "Love Continuation — Share posts, chat, connect" },
       {
         property: "og:description",
-        content: "Post with photos, follow friends, comment and chat in real time on Postly.",
+        content: "Post with photos, follow friends, comment and chat in real time on Love Continuation.",
       },
     ],
   }),
@@ -33,9 +33,9 @@ function Landing() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-gradient-brand px-6 text-center">
-      <img src="/favicon.png" alt="Postly logo" className="h-24 w-24 rounded-3xl shadow-soft" />
+      <img src="/favicon.png" alt="Love Continuation logo" className="h-24 w-24 rounded-3xl shadow-soft" />
       <div>
-        <h1 className="text-4xl font-extrabold text-white">Postly</h1>
+        <h1 className="text-4xl font-extrabold text-white">Love Continuation</h1>
         <p className="mt-2 max-w-sm text-white/85">
           Share posts and photos, follow friends, comment in threads and chat in real time.
         </p>

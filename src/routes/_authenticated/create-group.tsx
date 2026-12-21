@@ -12,10 +12,10 @@ import { applyTheme, getTheme } from "@/lib/theme";
 export const Route = createFileRoute("/_authenticated/create-group")({
   head: () => ({
     meta: [
-      { title: "Create Group — Postly" },
-      { name: "description", content: "Create a group chat on Postly." },
-      { property: "og:title", content: "Create Group — Postly" },
-      { property: "og:description", content: "Create a group chat on Postly." },
+      { title: "Create Group — Love Continuation" },
+      { name: "description", content: "Create a group chat on Love Continuation." },
+      { property: "og:title", content: "Create Group — Love Continuation" },
+      { property: "og:description", content: "Create a group chat on Love Continuation." },
     ],
   }),
   component: CreateGroup,

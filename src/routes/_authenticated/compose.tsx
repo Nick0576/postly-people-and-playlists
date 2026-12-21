@@ -14,10 +14,10 @@ import { applyTheme, getTheme } from "@/lib/theme";
 export const Route = createFileRoute("/_authenticated/compose")({
   head: () => ({
     meta: [
-      { title: "New Post — Postly" },
-      { name: "description", content: "Write a post and share a photo with your Postly friends." },
-      { property: "og:title", content: "New Post — Postly" },
-      { property: "og:description", content: "Write a post on Postly." },
+      { title: "New Post — Love Continuation" },
+      { name: "description", content: "Write a post and share a photo with your Love Continuation friends." },
+      { property: "og:title", content: "New Post — Love Continuation" },
+      { property: "og:description", content: "Write a post on Love Continuation." },
     ],
   }),
   component: Compose,

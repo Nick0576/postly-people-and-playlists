@@ -14,10 +14,10 @@ import { applyTheme, getTheme } from "@/lib/theme";
 export const Route = createFileRoute("/_authenticated/messages/")({
   head: () => ({
     meta: [
-      { title: "Chats — Postly" },
-      { name: "description", content: "Your Postly direct message conversations." },
-      { property: "og:title", content: "Chats — Postly" },
-      { property: "og:description", content: "Your Postly direct message conversations." },
+      { title: "Chats — Love Continuation" },
+      { name: "description", content: "Your Love Continuation direct message conversations." },
+      { property: "og:title", content: "Chats — Love Continuation" },
+      { property: "og:description", content: "Your Love Continuation direct message conversations." },
     ],
   }),
   component: Chats,

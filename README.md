@@ -1,6 +1,6 @@
-# Postly: Connect & Share
+# Love Continuation: Connect & Share
 
-build Postly, Postly is a social media app
+build Love Continuation, Love Continuation is a social media app
 
 Auth (signup, login, forgot password)
 
@@ -22,7 +22,7 @@ Donate a File button in settings that opens this link inside website not outside
 
 Dark theme/Light theme in settings
 
-the image i provided is the icon of Postly
+the image i provided is the icon of Love Continuation
 
 This project was built with [Lovable](https://lovable.dev).
 

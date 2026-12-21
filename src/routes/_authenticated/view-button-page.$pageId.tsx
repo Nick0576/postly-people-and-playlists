@@ -19,9 +19,9 @@ type ButtonElement = {
 export const Route = createFileRoute("/_authenticated/view-button-page/$pageId")({
   head: () => ({
     meta: [
-      { title: "Button Page — Postly" },
+      { title: "Button Page — Love Continuation" },
       { name: "description", content: "View a custom button page." },
-      { property: "og:title", content: "Button Page — Postly" },
+      { property: "og:title", content: "Button Page — Love Continuation" },
       { property: "og:description", content: "View a button page." },
     ],
   }),

@@ -11,11 +11,11 @@ import { applyTheme, getTheme } from "@/lib/theme";
 export const Route = createFileRoute("/_authenticated/love")({
   head: () => ({
     meta: [
-      { title: "Love Mode — Postly" },
-      { name: "description", content: "A hidden Postly game: answer 20 questions and see your match." },
+      { title: "Love Mode — Love Continuation" },
+      { name: "description", content: "A hidden Love Continuation game: answer 20 questions and see your match." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Love Mode — Postly" },
-      { property: "og:description", content: "A hidden Postly matching game." },
+      { property: "og:title", content: "Love Mode — Love Continuation" },
+      { property: "og:description", content: "A hidden Love Continuation matching game." },
     ],
   }),
   component: Love,

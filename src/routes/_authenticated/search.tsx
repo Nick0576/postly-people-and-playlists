@@ -13,10 +13,10 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/_authenticated/search")({
   head: () => ({
     meta: [
-      { title: "Search — Postly" },
-      { name: "description", content: "Find people and posts on Postly." },
-      { property: "og:title", content: "Search — Postly" },
-      { property: "og:description", content: "Find people and posts on Postly." },
+      { title: "Search — Love Continuation" },
+      { name: "description", content: "Find people and posts on Love Continuation." },
+      { property: "og:title", content: "Search — Love Continuation" },
+      { property: "og:description", content: "Find people and posts on Love Continuation." },
     ],
   }),
   component: SearchPage,

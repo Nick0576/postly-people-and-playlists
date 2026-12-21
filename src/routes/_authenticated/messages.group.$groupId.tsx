@@ -14,10 +14,10 @@ type Msg = { id: string; sender_id: string; content: string; media_url: string |
 export const Route = createFileRoute("/_authenticated/messages/group/$groupId")({
   head: () => ({
     meta: [
-      { title: "Group Chat — Postly" },
-      { name: "description", content: "Group chat on Postly." },
-      { property: "og:title", content: "Group Chat — Postly" },
-      { property: "og:description", content: "Group chat on Postly." },
+      { title: "Group Chat — Love Continuation" },
+      { name: "description", content: "Group chat on Love Continuation." },
+      { property: "og:title", content: "Group Chat — Love Continuation" },
+      { property: "og:description", content: "Group chat on Love Continuation." },
     ],
   }),
   component: GroupChat,

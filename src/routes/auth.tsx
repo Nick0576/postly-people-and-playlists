@@ -17,10 +17,10 @@ export const Route = createFileRoute("/auth")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Sign in — Postly" },
-      { name: "description", content: "Log in or create your free Postly account." },
-      { property: "og:title", content: "Sign in — Postly" },
-      { property: "og:description", content: "Log in or create your free Postly account." },
+      { title: "Sign in — Love Continuation" },
+      { name: "description", content: "Log in or create your free Love Continuation account." },
+      { property: "og:title", content: "Sign in — Love Continuation" },
+      { property: "og:description", content: "Log in or create your free Love Continuation account." },
     ],
   }),
   component: Auth,
@@ -111,7 +111,7 @@ function Auth() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border p-6 shadow-soft">
         <div className="flex flex-col items-center gap-2">
-          <img src="/favicon.png" alt="Postly" className="h-14 w-14 rounded-2xl" />
+          <img src="/favicon.png" alt="Love Continuation" className="h-14 w-14 rounded-2xl" />
           <h1 className="text-xl font-bold">
             {mode === "login" ? "Log in" : mode === "signup" ? "Create account" : "Reset password"}
           </h1>

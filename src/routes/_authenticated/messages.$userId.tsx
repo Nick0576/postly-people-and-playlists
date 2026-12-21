@@ -18,10 +18,10 @@ type Msg = { id: string; sender_id: string; content: string; media_url: string |
 export const Route = createFileRoute("/_authenticated/messages/$userId")({
   head: () => ({
     meta: [
-      { title: "Chat — Postly" },
-      { name: "description", content: "Send and receive live direct messages on Postly." },
-      { property: "og:title", content: "Chat — Postly" },
-      { property: "og:description", content: "Send and receive live direct messages on Postly." },
+      { title: "Chat — Love Continuation" },
+      { name: "description", content: "Send and receive live direct messages on Love Continuation." },
+      { property: "og:title", content: "Chat — Love Continuation" },
+      { property: "og:description", content: "Send and receive live direct messages on Love Continuation." },
     ],
   }),
   component: Chat,

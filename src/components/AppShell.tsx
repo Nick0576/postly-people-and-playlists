@@ -70,7 +70,7 @@ export function AppShell({ title, children, headerAction }: { title: ReactNode; 
         </div>
       )}
       <header className="sticky top-0 z-10 flex items-center gap-3 border-b bg-background/90 px-4 py-3 backdrop-blur">
-        <img src="/favicon.png" alt="Postly" className="h-8 w-8 rounded-lg" />
+        <img src="/favicon.png" alt="Love Continuation" className="h-8 w-8 rounded-lg" />
         <h1 className="text-lg font-bold flex-1">{title}</h1>
         {headerAction}
         <AccountSwitcher />

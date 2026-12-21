@@ -37,10 +37,10 @@ const PRESET_GAMES = [
 export const Route = createFileRoute("/_authenticated/u/$username/")({
   head: () => ({
     meta: [
-      { title: "Profile — Postly" },
-      { name: "description", content: "View a Postly profile, their posts and follow them." },
-      { property: "og:title", content: "Profile — Postly" },
-      { property: "og:description", content: "View a Postly profile, their posts and follow them." },
+      { title: "Profile — Love Continuation" },
+      { name: "description", content: "View a Love Continuation profile, their posts and follow them." },
+      { property: "og:title", content: "Profile — Love Continuation" },
+      { property: "og:description", content: "View a Love Continuation profile, their posts and follow them." },
     ],
   }),
   component: ProfilePage,

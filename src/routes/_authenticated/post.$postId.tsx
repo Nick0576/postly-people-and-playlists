@@ -24,10 +24,10 @@ type CommentRow = {
 export const Route = createFileRoute("/_authenticated/post/$postId")({
   head: () => ({
     meta: [
-      { title: "Post — Postly" },
-      { name: "description", content: "Read a Postly post and its threaded comments." },
-      { property: "og:title", content: "Post — Postly" },
-      { property: "og:description", content: "Read a Postly post and its threaded comments." },
+      { title: "Post — Love Continuation" },
+      { name: "description", content: "Read a Love Continuation post and its threaded comments." },
+      { property: "og:title", content: "Post — Love Continuation" },
+      { property: "og:description", content: "Read a Love Continuation post and its threaded comments." },
     ],
   }),
   component: PostPage,
