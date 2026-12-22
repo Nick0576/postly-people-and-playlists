@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { ensureProfile, uploadMedia } from "@/lib/postly";
+import { LOVE_POINTS_PER_POST, addLovePoints, getCelebration, triggerCelebration } from "@/lib/love-points";
 import { applyTheme, getTheme } from "@/lib/theme";
 
 export const Route = createFileRoute("/_authenticated/compose")({
@@ -92,6 +93,8 @@ function Compose() {
       }
       
       toast.success("Posted");
+      addLovePoints(user_id, LOVE_POINTS_PER_POST);
+      triggerCelebration({ option: getCelebration(user_id), points: LOVE_POINTS_PER_POST });
       void navigate({ to: "/love-continuation-protests" });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Could not post");

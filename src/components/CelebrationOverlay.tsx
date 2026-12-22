@@ -1,0 +1,100 @@
+import { useEffect, useState } from "react";
+import { onCelebration, type CelebrationEvent, type CelebrationOption } from "@/lib/love-points";
+
+type Particle = {
+  id: number;
+  left: number;
+  delay: number;
+  duration: number;
+  size: number;
+  emoji?: string;
+  color?: string;
+};
+
+const HEARTS = ["❤️", "💕", "💖", "💘", "💗"];
+const SPARKLES = ["✨", "⭐", "🌟"];
+
+function rand(min: number, max: number): number {
+  return Math.random() * (max - min) + min;
+}
+
+function buildParticles(option: CelebrationOption): Particle[] {
+  const count = option.kind === "gif" ? 16 : 32;
+  const particles: Particle[] = [];
+  for (let i = 0; i < count; i++) {
+    const particle: Particle = {
+      id: i,
+      left: rand(2, 96),
+      delay: rand(0, 1.2),
+      duration: rand(2.2, 4),
+      size: rand(16, 34),
+    };
+    if (option.id === "confetti") {
+      particle.color = `hsl(${Math.floor(rand(0, 360))} 90% 60%)`;
+    } else if (option.id === "sparkles") {
+      particle.emoji = SPARKLES[i % SPARKLES.length];
+    } else {
+      particle.emoji = HEARTS[i % HEARTS.length];
+    }
+    particles.push(particle);
+  }
+  return particles;
+}
+
+export function CelebrationOverlay() {
+  const [event, setEvent] = useState<CelebrationEvent | null>(null);
+  const [particles, setParticles] = useState<Particle[]>([]);
+
+  useEffect(() => {
+    return onCelebration((next) => {
+      setParticles(buildParticles(next.option));
+      setEvent(next);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!event) return;
+    const timer = setTimeout(() => setEvent(null), 3200);
+    return () => clearTimeout(timer);
+  }, [event]);
+
+  if (!event) return null;
+
+  const option = event.option;
+  const falls = option.id === "love-rain";
+
+  return (
+    <div className="lc-overlay" aria-hidden="true">
+      {particles.map((p) => (
+        <span
+          key={p.id}
+          className={`lc-particle ${falls ? "lc-fall" : "lc-rise"}`}
+          style={{
+            left: `${p.left}%`,
+            fontSize: `${p.size}px`,
+            ...(falls ? { top: "-10vh" } : { bottom: "-10vh" }),
+            animationDelay: `${p.delay}s`,
+            animationDuration: `${p.duration}s`,
+          }}
+        >
+          {p.color ? (
+            <span
+              className="lc-confetti-bar"
+              style={{ backgroundColor: p.color, width: `${p.size / 2}px`, height: `${p.size}px` }}
+            />
+          ) : (
+            p.emoji
+          )}
+        </span>
+      ))}
+
+      {option.kind === "gif" && option.url && (
+        <div className="lc-gif-wrap">
+          <img src={option.url} alt="" className="lc-gif" />
+        </div>
+      )}
+
+      <div className="lc-badge">+{event.points} love points</div>
+    </div>
+  );
+}

@@ -8,9 +8,23 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { MusicPicker, type MusicPick } from "@/components/MusicPicker";
+import { GifPicker } from "@/components/GifPicker";
 import { supabase } from "@/integrations/supabase/client";
 import { ensureProfile, currentUserId, uploadMedia, type Profile, getChatBubbleFromStorage, saveChatBubbleToStorage, unblockUser, getBlockedUsers } from "@/lib/postly";
 import { applyTheme, getTheme, setTheme, type Theme } from "@/lib/theme";
+import {
+  LOVE_POINTS_PER_POST,
+  CELEBRATION_OPTIONS,
+  CUSTOM_GIF_ID,
+  DEFAULT_CELEBRATION,
+  getCelebration,
+  getLovePoints,
+  setCelebration,
+  setCustomGif,
+  celebrationById,
+  triggerCelebration,
+  type CelebrationOption,
+} from "@/lib/love-points";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
@@ -37,6 +51,10 @@ function SettingsPage() {
   const [chatBubbleMusicClipStart, setChatBubbleMusicClipStart] = useState<number | null>(null);
   const [chatBubbleMusicClipEnd, setChatBubbleMusicClipEnd] = useState<number | null>(null);
   const [profileViewHistoryEnabled, setProfileViewHistoryEnabled] = useState(true);
+  const [lovePoints, setLovePoints] = useState(0);
+  const [celebration, setCelebrationState] = useState<string>(DEFAULT_CELEBRATION);
+  const [customGifUrl, setCustomGifUrl] = useState<string | null>(null);
+  const [showGifPicker, setShowGifPicker] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const taps = useRef(0);
@@ -79,6 +97,10 @@ function SettingsPage() {
         setChatBubbleMusicClipStart(p?.chat_bubble_music_clip_start ?? null);
         setChatBubbleMusicClipEnd(p?.chat_bubble_music_clip_end ?? null);
         setProfileViewHistoryEnabled(p?.profile_view_history_enabled ?? true);
+        setLovePoints(getLovePoints(uid));
+        const chosen = getCelebration(uid);
+        setCelebrationState(chosen.id);
+        setCustomGifUrl(chosen.id === CUSTOM_GIF_ID ? (chosen.url ?? null) : null);
         return p;
       } catch (e) {
         setError(e instanceof Error ? e.message : ((e as { message?: string })?.message ?? String(e)));
@@ -163,7 +185,27 @@ function SettingsPage() {
     }
   }
 
+  function chooseCelebration(id: string) {
+    if (!me) return;
+    setCelebration(me.id, id);
+    setCelebrationState(id);
+  }
+
+  function chooseCustomGif(url: string) {
+    if (!me) return;
+    setCustomGif(me.id, url);
+    setCelebration(me.id, CUSTOM_GIF_ID);
+    setCelebrationState(CUSTOM_GIF_ID);
+    setCustomGifUrl(url);
+    setShowGifPicker(false);
+  }
+
   const errorText = (e: unknown) => e instanceof Error ? e.message : ((e as { message?: string })?.message ?? String(e));
+
+  const previewOption: CelebrationOption =
+    celebration === CUSTOM_GIF_ID
+      ? { id: CUSTOM_GIF_ID, label: "My GIF", kind: "gif", url: customGifUrl ?? undefined }
+      : celebrationById(celebration);
 
   return (
     <AppShell title="Settings">
@@ -334,6 +376,66 @@ function SettingsPage() {
           >
             {theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           </Button>
+        </section>
+
+        <section className="space-y-3 rounded-2xl border p-4">
+          <h2 className="font-semibold">Love Points &amp; Celebration</h2>
+          <p className="text-sm text-muted-foreground">
+            You have <span className="font-bold text-primary">{lovePoints}</span> love points. You earn{" "}
+            {LOVE_POINTS_PER_POST} love points every time you post.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Pick what plays on screen when you make a new post.
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {CELEBRATION_OPTIONS.map((option) => {
+              const selected = celebration === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => chooseCelebration(option.id)}
+                  aria-pressed={selected}
+                  className={`flex flex-col items-center gap-1 rounded-xl border p-2 transition ${
+                    selected ? "border-primary ring-2 ring-primary" : "border-border"
+                  }`}
+                >
+                  {option.kind === "gif" && option.url ? (
+                    <img
+                      src={option.url}
+                      alt={option.label}
+                      loading="lazy"
+                      className="h-16 w-full rounded-lg object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-16 items-center justify-center text-3xl">
+                      {option.id === "confetti" ? "🎉" : option.id === "sparkles" ? "✨" : option.id === "love-rain" ? "💞" : "❤️"}
+                    </span>
+                  )}
+                  <span className="text-xs">{option.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="space-y-2">
+            <Button
+              variant={celebration === CUSTOM_GIF_ID ? "default" : "outline"}
+              size="sm"
+              onClick={() => setShowGifPicker((v) => !v)}
+            >
+              {customGifUrl ? "Change my GIF" : "Pick my own GIF"}
+            </Button>
+            {celebration === CUSTOM_GIF_ID && customGifUrl && (
+              <img src={customGifUrl} alt="My celebration GIF" className="w-40 rounded-lg object-cover" />
+            )}
+          </div>
+          <Button
+            variant="outline"
+            onClick={() => triggerCelebration({ option: previewOption, points: LOVE_POINTS_PER_POST })}
+          >
+            Preview
+          </Button>
+          {showGifPicker && me && <GifPicker customerId={me.id} onPick={(gif) => chooseCustomGif(gif.url)} />}
         </section>
 
         <section className="space-y-3 rounded-2xl border p-4">
