@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ensureProfile } from "@/lib/postly";
 import {
   getStoredAccounts,
   saveStoredAccounts,
@@ -43,7 +44,10 @@ function Auth() {
       if (mode === "login") {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        
+
+        // Make sure the account has a profile row (older accounts may not).
+        await ensureProfile();
+
         // Save account to storage
         const session = data.session;
         if (session) {

@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { currentUserId, uploadMedia } from "@/lib/postly";
+import { ensureProfile, uploadMedia } from "@/lib/postly";
 import { applyTheme, getTheme } from "@/lib/theme";
 
 export const Route = createFileRoute("/_authenticated/compose")({
@@ -49,7 +49,7 @@ function Compose() {
     }
     setBusy(true);
     try {
-      const user_id = await currentUserId();
+      const user_id = await ensureProfile();
       const media_url = file ? await uploadMedia(file) : null;
       
       // Create post

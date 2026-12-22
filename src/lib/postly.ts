@@ -64,6 +64,56 @@ export async function currentUserId(): Promise<string> {
   return data.user.id;
 }
 
+function slugifyUsername(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9_]/g, "");
+}
+
+/**
+ * Guarantees the signed-in user has a row in `profiles` and returns its id.
+ *
+ * Posts (and most other rows) have a foreign key to `profiles.id`, so without a
+ * profile row new accounts cannot post. Signup does not create the profile, so
+ * we lazily create it here on first use.
+ */
+export async function ensureProfile(): Promise<string> {
+  const { data, error: authError } = await supabase.auth.getUser();
+  const user = data.user;
+  if (authError || !user) throw new Error("Not signed in");
+
+  const { data: existing } = await supabase
+    .from("profiles")
+    .select("id")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (existing) return user.id;
+
+  const meta = (user.user_metadata ?? {}) as { username?: string; display_name?: string };
+  const base =
+    slugifyUsername(meta.username || user.email?.split("@")[0] || "") || "user";
+  const display_name = meta.display_name || base;
+
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const suffix = attempt === 0 ? "" : String(Math.floor(Math.random() * 100000));
+    const username = `${base}${suffix}`.slice(0, 30);
+    const { error } = await supabase
+      .from("profiles")
+      .insert({ id: user.id, username, display_name });
+    if (!error) return user.id;
+    if (error.code === "23505") {
+      // Either our profile now exists (id conflict) or the username was taken.
+      const { data: row } = await supabase
+        .from("profiles")
+        .select("id")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (row) return user.id;
+      continue; // username taken — retry with a suffix
+    }
+    throw error;
+  }
+  throw new Error("Could not create your profile. Please try again.");
+}
+
 export async function signedUrl(path: string | null): Promise<string | null> {
   if (!path) return null;
   const { data } = await supabase.storage.from("media").createSignedUrl(path, 3600);
