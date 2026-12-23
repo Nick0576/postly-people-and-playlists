@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { onCelebration, type CelebrationEvent, type CelebrationOption } from "@/lib/love-points";
+import {
+  celebrationDuration,
+  onCelebration,
+  type CelebrationEvent,
+  type CelebrationOption,
+} from "@/lib/love-points";
 
 type Particle = {
   id: number;
@@ -54,7 +59,7 @@ export function CelebrationOverlay() {
 
   useEffect(() => {
     if (!event) return;
-    const timer = setTimeout(() => setEvent(null), 3200);
+    const timer = setTimeout(() => setEvent(null), celebrationDuration(event.option));
     return () => clearTimeout(timer);
   }, [event]);
 
@@ -62,9 +67,10 @@ export function CelebrationOverlay() {
 
   const option = event.option;
   const falls = option.id === "love-rain";
+  const duration = celebrationDuration(option);
 
   return (
-    <div className="lc-overlay" aria-hidden="true">
+    <div className="lc-overlay" aria-hidden="true" style={{ animationDuration: `${duration}ms` }}>
       {particles.map((p) => (
         <span
           key={p.id}
@@ -94,7 +100,9 @@ export function CelebrationOverlay() {
         </div>
       )}
 
-      <div className="lc-badge">+{event.points} love points</div>
+      <div className="lc-badge" style={{ animationDuration: `${duration}ms` }}>
+        +{event.points} love points
+      </div>
     </div>
   );
 }

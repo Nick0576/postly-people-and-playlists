@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
+import { VisitWarningGate } from "@/components/VisitWarningGate";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -125,6 +126,13 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Hide the first-visit warning before paint when a visitor already accepted it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('lc-visit-warning-accepted')==='1'){document.documentElement.setAttribute('data-lc-warning','hidden')}}catch(e){}",
+          }}
+        />
       </head>
       <body>
         {children}
@@ -141,6 +149,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <VisitWarningGate />
       <Toaster />
     </QueryClientProvider>
   );

@@ -132,6 +132,11 @@
   box-shadow: var(--shadow-soft);
 }
 
+/* First-visit warning gate — hidden before paint for returning visitors. */
+html[data-lc-warning="hidden"] .lc-warning-gate {
+  display: none !important;
+}
+
 /* Post celebration overlay (love points + GIF / hearts animation) */
 .lc-overlay {
   position: fixed;

@@ -8,6 +8,17 @@
 
 export const LOVE_POINTS_PER_POST = 10;
 
+/** How long a celebration stays on screen. GIFs run longer than the built-in
+ *  animations so the whole clip has time to play instead of being cut short. */
+export const BUILTIN_CELEBRATION_MS = 3200;
+export const GIF_CELEBRATION_MS = 6000;
+
+/** Resolve how long a celebration should stay visible. */
+export function celebrationDuration(option: CelebrationOption): number {
+  if (option.duration) return option.duration;
+  return option.kind === "gif" ? GIF_CELEBRATION_MS : BUILTIN_CELEBRATION_MS;
+}
+
 const POINTS_KEY = "lc-love-points";
 const CELEBRATION_KEY = "lc-celebration";
 const CELEBRATION_GIF_KEY = "lc-celebration-gif";
@@ -19,6 +30,8 @@ export type CelebrationOption = {
   label: string;
   kind: "builtin" | "gif";
   url?: string;
+  /** Optional override for how long the celebration stays visible (ms). */
+  duration?: number;
 };
 
 /** Built-in animations + a couple of ready-made GIFs to pick from. */
@@ -32,12 +45,14 @@ export const CELEBRATION_OPTIONS: CelebrationOption[] = [
     label: "GIF Hearts",
     kind: "gif",
     url: "https://media.giphy.com/media/26tPplGWjN0xLybiU/giphy.gif",
+    duration: GIF_CELEBRATION_MS,
   },
   {
     id: "gif-celebrate",
     label: "GIF Party",
     kind: "gif",
     url: "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+    duration: GIF_CELEBRATION_MS,
   },
 ];
 
