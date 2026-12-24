@@ -3,6 +3,7 @@ import { Home, Search, PlusSquare, MessageSquare, Settings, RefreshCw, Bot, X, A
 import type { ReactNode } from "react";
 import { useState, useRef } from "react";
 import { AccountSwitcher } from "@/components/AccountSwitcher";
+import { ChristmasGreeting, ChristmasLights } from "@/components/ChristmasDecor";
 import { Button } from "@/components/ui/button";
 
 const mainItems = [
@@ -69,14 +70,21 @@ export function AppShell({ title, children, headerAction }: { title: ReactNode; 
           <RefreshCw className={`h-6 w-6 text-primary ${isRefreshing ? 'animate-spin' : ''}`} />
         </div>
       )}
-      <header className="sticky top-0 z-10 flex items-center gap-3 border-b bg-background/90 px-4 py-3 backdrop-blur">
-        <img src="/favicon.png" alt="Love Continuation" className="h-8 w-8 rounded-lg" />
-        <h1 className="text-lg font-bold flex-1">{title}</h1>
-        {headerAction}
-        <AccountSwitcher />
+      <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
+        <ChristmasLights count={18} className="lc-lights-header" />
+        <div className="flex items-center gap-3 px-4 py-3">
+          <img src="/favicon.png" alt="Love Continuation" className="h-8 w-8 rounded-lg" />
+          <h1 className="text-lg font-bold flex-1">{title}</h1>
+          {headerAction}
+          <AccountSwitcher />
+        </div>
       </header>
+      <div className="lc-xmas-bar">
+        <ChristmasGreeting />
+      </div>
       <main className="mx-auto w-full max-w-xl px-4 pb-28 pt-4">{children}</main>
       <nav className="fixed inset-x-0 bottom-0 z-10 border-t bg-background/95 backdrop-blur">
+        <div className="lc-garland" />
         <div className="mx-auto flex max-w-xl items-center gap-2 px-4 py-2">
           {navPage === 2 && (
             <button

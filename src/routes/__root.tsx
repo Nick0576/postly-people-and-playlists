@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { VisitWarningGate } from "@/components/VisitWarningGate";
+import { Snowfall } from "@/components/ChristmasDecor";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -149,6 +150,8 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      {/* Christmas 2026: global falling-snow layer (pointer-events disabled). */}
+      <Snowfall />
       <VisitWarningGate />
       <Toaster />
     </QueryClientProvider>
