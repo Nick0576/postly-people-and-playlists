@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   celebrationDuration,
+  clearPendingCelebration,
+  consumePendingCelebration,
   onCelebration,
   type CelebrationEvent,
   type CelebrationOption,
@@ -50,12 +52,23 @@ export function CelebrationOverlay() {
   const [event, setEvent] = useState<CelebrationEvent | null>(null);
   const [particles, setParticles] = useState<Particle[]>([]);
 
-  useEffect(() => {
-    return onCelebration((next) => {
-      setParticles(buildParticles(next.option));
-      setEvent(next);
-    });
+  const start = useCallback((next: CelebrationEvent) => {
+    setParticles(buildParticles(next.option));
+    setEvent(next);
   }, []);
+
+  useEffect(() => {
+    const off = onCelebration((next) => {
+      // A live overlay is handling this one, so it no longer needs replaying.
+      clearPendingCelebration();
+      start(next);
+    });
+    // Play a celebration that was triggered while the overlay was between
+    // mounts (e.g. right before navigating to the feed after posting).
+    const pendingEvent = consumePendingCelebration();
+    if (pendingEvent) start(pendingEvent);
+    return off;
+  }, [start]);
 
   useEffect(() => {
     if (!event) return;

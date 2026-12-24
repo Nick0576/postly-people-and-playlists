@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { useState, useRef } from "react";
 import { AccountSwitcher } from "@/components/AccountSwitcher";
 import { Button } from "@/components/ui/button";
-import { CelebrationOverlay } from "@/components/CelebrationOverlay";
 
 const mainItems = [
   { to: "/love-continuation-protests", label: "Love Continuation Protests", Icon: Home },
@@ -135,8 +134,6 @@ export function AppShell({ title, children, headerAction }: { title: ReactNode; 
           )}
         </div>
       </nav>
-
-      <CelebrationOverlay />
 
       {/* AI Modal */}
       {aiModalOpen && (

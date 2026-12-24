@@ -11,7 +11,7 @@ export const LOVE_POINTS_PER_POST = 10;
 /** How long a celebration stays on screen. GIFs run longer than the built-in
  *  animations so the whole clip has time to play instead of being cut short. */
 export const BUILTIN_CELEBRATION_MS = 3200;
-export const GIF_CELEBRATION_MS = 6000;
+export const GIF_CELEBRATION_MS = 9000;
 
 /** Resolve how long a celebration should stay visible. */
 export function celebrationDuration(option: CelebrationOption): number {
@@ -125,12 +125,15 @@ export function setCelebration(userId: string, id: string): void {
   writeRecord(CELEBRATION_KEY, map);
 }
 
-// A tiny global event bus so the overlay (mounted once in the app shell) can
-// play the celebration even after the compose route navigates away.
+// A tiny global event bus so the overlay (mounted once in the authenticated
+// layout) can play the celebration even after the compose route navigates
+// away. A pending event is also kept so a celebration triggered while the
+// overlay is re-mounting is not lost.
 export type CelebrationEvent = { option: CelebrationOption; points: number };
 
 type Listener = (event: CelebrationEvent) => void;
 const listeners = new Set<Listener>();
+let pending: CelebrationEvent | null = null;
 
 export function onCelebration(fn: Listener): () => void {
   listeners.add(fn);
@@ -140,5 +143,18 @@ export function onCelebration(fn: Listener): () => void {
 }
 
 export function triggerCelebration(event: CelebrationEvent): void {
+  pending = event;
   listeners.forEach((fn) => fn(event));
+}
+
+/** Returns and clears the last triggered celebration, if it hasn't been played yet. */
+export function consumePendingCelebration(): CelebrationEvent | null {
+  const event = pending;
+  pending = null;
+  return event;
+}
+
+/** Marks the current celebration as handled so it isn't replayed on remount. */
+export function clearPendingCelebration(): void {
+  pending = null;
 }

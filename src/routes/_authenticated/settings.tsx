@@ -25,6 +25,22 @@ import {
   triggerCelebration,
   type CelebrationOption,
 } from "@/lib/love-points";
+import { createPartnerAccount } from "@/lib/accounts";
+import {
+  SINGLE_RELATIONSHIP,
+  getLocalRelationship,
+  relationshipFromProfile,
+  saveRelationship,
+  type RelationshipInfo,
+} from "@/lib/relationship";
+import { toast } from "sonner";
+
+type RelationshipPartner = {
+  id: string;
+  username: string;
+  display_name: string | null;
+  avatar_url: string | null;
+};
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
@@ -59,6 +75,21 @@ function SettingsPage() {
   const [error, setError] = useState<string | null>(null);
   const taps = useRef(0);
   const hasClipColumnsRef = useRef(true);
+
+  // Relationship status
+  const [relationshipStatus, setRelationshipStatus] = useState<"single" | "relationship">("single");
+  const [partner, setPartner] = useState<RelationshipPartner | null>(null);
+  const [partnerQuery, setPartnerQuery] = useState("");
+  const [partnerResults, setPartnerResults] = useState<RelationshipPartner[]>([]);
+  const [searchingPartner, setSearchingPartner] = useState(false);
+  const [savingRelationship, setSavingRelationship] = useState(false);
+
+  // Create partner account
+  const [newPartnerUsername, setNewPartnerUsername] = useState("");
+  const [newPartnerDisplayName, setNewPartnerDisplayName] = useState("");
+  const [newPartnerEmail, setNewPartnerEmail] = useState("");
+  const [newPartnerPassword, setNewPartnerPassword] = useState("");
+  const [creatingPartner, setCreatingPartner] = useState(false);
 
   useEffect(() => {
     const theme = getTheme();
@@ -101,6 +132,29 @@ function SettingsPage() {
         const chosen = getCelebration(uid);
         setCelebrationState(chosen.id);
         setCustomGifUrl(chosen.id === CUSTOM_GIF_ID ? (chosen.url ?? null) : null);
+
+        // Relationship status: read the profile column when available, else the
+        // local cache so it keeps working before the migration is applied.
+        const rel: RelationshipInfo =
+          relationshipFromProfile(p) ?? getLocalRelationship(uid) ?? SINGLE_RELATIONSHIP;
+        setRelationshipStatus(rel.status);
+        if (rel.status === "relationship" && rel.partnerId) {
+          const { data: partnerProfile } = await supabase
+            .from("profiles")
+            .select("id,username,display_name,avatar_url")
+            .eq("id", rel.partnerId)
+            .maybeSingle();
+          setPartner(
+            partnerProfile ?? {
+              id: rel.partnerId,
+              username: rel.partnerUsername ?? "",
+              display_name: rel.partnerDisplayName,
+              avatar_url: null,
+            },
+          );
+        } else {
+          setPartner(null);
+        }
         return p;
       } catch (e) {
         setError(e instanceof Error ? e.message : ((e as { message?: string })?.message ?? String(e)));
@@ -130,6 +184,40 @@ function SettingsPage() {
       qc.invalidateQueries({ queryKey: ["blocked-users"] });
     },
   });
+
+  // Debounced search for the relationship partner (any account on the app).
+  useEffect(() => {
+    if (relationshipStatus !== "relationship" || partner) {
+      setPartnerResults([]);
+      return;
+    }
+    const query = partnerQuery.trim();
+    if (!query) {
+      setPartnerResults([]);
+      return;
+    }
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setSearchingPartner(true);
+      try {
+        const { data } = await supabase
+          .from("profiles")
+          .select("id,username,display_name,avatar_url")
+          .ilike("username", `%${query}%`)
+          .limit(10);
+        if (!cancelled) setPartnerResults((data ?? []).filter((u) => u.id !== me?.id));
+      } catch (e) {
+        console.error("Partner search failed:", e);
+        if (!cancelled) setPartnerResults([]);
+      } finally {
+        if (!cancelled) setSearchingPartner(false);
+      }
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [partnerQuery, relationshipStatus, partner, me?.id]);
 
   async function save(avatar_url?: string, isBanner?: boolean) {
     if (!me) return;
@@ -198,6 +286,64 @@ function SettingsPage() {
     setCelebrationState(CUSTOM_GIF_ID);
     setCustomGifUrl(url);
     setShowGifPicker(false);
+  }
+
+  async function saveRelationshipStatus() {
+    if (!me) return;
+    setSavingRelationship(true);
+    try {
+      if (relationshipStatus === "single") {
+        await saveRelationship(me.id, { ...SINGLE_RELATIONSHIP });
+      } else {
+        if (!partner) {
+          toast.error("Search and pick your partner first");
+          return;
+        }
+        await saveRelationship(me.id, {
+          status: "relationship",
+          partnerId: partner.id,
+          partnerUsername: partner.username,
+          partnerDisplayName: partner.display_name,
+        });
+      }
+      toast.success("Relationship updated");
+      void qc.invalidateQueries({ queryKey: ["me"] });
+      void qc.invalidateQueries({ queryKey: ["profile"] });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not save relationship");
+    } finally {
+      setSavingRelationship(false);
+    }
+  }
+
+  async function createPartner() {
+    if (!newPartnerUsername.trim() || !newPartnerEmail.trim() || !newPartnerPassword) {
+      toast.error("Fill in username, email and password");
+      return;
+    }
+    setCreatingPartner(true);
+    try {
+      const res = await createPartnerAccount({
+        email: newPartnerEmail.trim(),
+        password: newPartnerPassword,
+        username: newPartnerUsername,
+        displayName: newPartnerDisplayName,
+      });
+      if (res.needsConfirmation) {
+        toast.success("Account created — confirm the email, then add it from the account menu.");
+        setNewPartnerUsername("");
+        setNewPartnerDisplayName("");
+        setNewPartnerEmail("");
+        setNewPartnerPassword("");
+      } else {
+        toast.success("Partner account created. Switch to it from the account menu.");
+        window.location.reload();
+      }
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not create account");
+    } finally {
+      setCreatingPartner(false);
+    }
   }
 
   const errorText = (e: unknown) => e instanceof Error ? e.message : ((e as { message?: string })?.message ?? String(e));
@@ -269,6 +415,148 @@ function SettingsPage() {
               </Link>
             </Button>
           )}
+        </section>
+
+        <section className="space-y-3 rounded-2xl border p-4">
+          <h2 className="font-semibold">Relationship</h2>
+          <p className="text-xs text-muted-foreground">This shows on your profile.</p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="relationshipStatus"
+                className="h-4 w-4"
+                checked={relationshipStatus === "single"}
+                onChange={() => {
+                  setRelationshipStatus("single");
+                  setPartner(null);
+                }}
+              />
+              Single
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="radio"
+                name="relationshipStatus"
+                className="h-4 w-4"
+                checked={relationshipStatus === "relationship"}
+                onChange={() => setRelationshipStatus("relationship")}
+              />
+              In a relationship
+            </label>
+          </div>
+
+          {relationshipStatus === "relationship" && (
+            <div className="space-y-2">
+              {partner ? (
+                <div className="flex items-center gap-3 rounded-lg border p-2">
+                  <Avatar url={partner.avatar_url} name={partner.display_name || partner.username} size={36} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">{partner.display_name || partner.username}</p>
+                    <p className="truncate text-xs text-muted-foreground">@{partner.username}</p>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setPartner(null);
+                      setPartnerQuery("");
+                    }}
+                  >
+                    Change
+                  </Button>
+                </div>
+              ) : (
+                <>
+                  <Label htmlFor="partnerSearch">Search for your partner's account</Label>
+                  <Input
+                    id="partnerSearch"
+                    value={partnerQuery}
+                    onChange={(e) => setPartnerQuery(e.target.value)}
+                    placeholder="Search username..."
+                  />
+                  {searchingPartner && <p className="text-xs text-muted-foreground">Searching...</p>}
+                  {!searchingPartner && partnerQuery.trim() && partnerResults.length === 0 && (
+                    <p className="text-xs text-muted-foreground">No accounts found.</p>
+                  )}
+                  {partnerResults.length > 0 && (
+                    <div className="divide-y overflow-hidden rounded-lg border">
+                      {partnerResults.map((u) => (
+                        <button
+                          key={u.id}
+                          type="button"
+                          onClick={() => {
+                            setPartner(u);
+                            setPartnerResults([]);
+                          }}
+                          className="flex w-full items-center gap-3 p-2 text-left hover:bg-muted"
+                        >
+                          <Avatar url={u.avatar_url} name={u.display_name || u.username} size={32} />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-medium">{u.display_name || u.username}</p>
+                            <p className="truncate text-xs text-muted-foreground">@{u.username}</p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+
+          <Button onClick={() => void saveRelationshipStatus()} disabled={savingRelationship}>
+            {savingRelationship ? "Saving..." : "Save relationship"}
+          </Button>
+        </section>
+
+        <section className="space-y-3 rounded-2xl border p-4">
+          <h2 className="font-semibold">Create your girlfriend/boyfriend's account</h2>
+          <p className="text-xs text-muted-foreground">
+            Make an account for your partner. You'll stay signed in as yourself and can switch to
+            control their account from the account menu (up to 5 accounts).
+          </p>
+          <div className="space-y-1">
+            <Label htmlFor="newPartnerUsername">Username</Label>
+            <Input
+              id="newPartnerUsername"
+              value={newPartnerUsername}
+              onChange={(e) => setNewPartnerUsername(e.target.value)}
+              placeholder="their_username"
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="newPartnerDisplayName">Display name</Label>
+            <Input
+              id="newPartnerDisplayName"
+              value={newPartnerDisplayName}
+              onChange={(e) => setNewPartnerDisplayName(e.target.value)}
+              placeholder="Their name"
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="newPartnerEmail">Email</Label>
+            <Input
+              id="newPartnerEmail"
+              type="email"
+              value={newPartnerEmail}
+              onChange={(e) => setNewPartnerEmail(e.target.value)}
+              placeholder="partner@example.com"
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="newPartnerPassword">Password</Label>
+            <Input
+              id="newPartnerPassword"
+              type="password"
+              value={newPartnerPassword}
+              onChange={(e) => setNewPartnerPassword(e.target.value)}
+              placeholder="At least 6 characters"
+            />
+          </div>
+          <Button onClick={() => void createPartner()} disabled={creatingPartner}>
+            {creatingPartner ? "Creating..." : "Create account"}
+          </Button>
         </section>
 
         <section className="space-y-3 rounded-2xl border p-4">

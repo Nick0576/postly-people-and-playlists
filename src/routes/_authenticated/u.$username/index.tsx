@@ -13,6 +13,12 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { currentUserId, signedUrl, type Profile, isUserOnline, recordProfileView, getProfileViews, timeAgo, cleanupOldProfileViews, blockUser, unblockUser, isUserBlocked } from "@/lib/postly";
 import { applyTheme, getTheme } from "@/lib/theme";
+import {
+  SINGLE_RELATIONSHIP,
+  getLocalRelationship,
+  relationshipFromProfile,
+  type RelationshipInfo,
+} from "@/lib/relationship";
 import type { PostRow } from "@/lib/postly";
 import { POST_SELECT } from "@/lib/postly";
 
@@ -92,9 +98,29 @@ function ProfilePage() {
           loveMatch = Math.round((same / mine.length) * 100);
         }
       }
+      // Relationship status: profile column when available, else local cache.
+      const relationship: RelationshipInfo =
+        relationshipFromProfile(p) ?? getLocalRelationship(p.id) ?? SINGLE_RELATIONSHIP;
+      let partnerProfile: { id: string; username: string; display_name: string | null; avatar_url: string | null } | null = null;
+      if (relationship.status === "relationship" && relationship.partnerId) {
+        const { data: pp } = await supabase
+          .from("profiles")
+          .select("id,username,display_name,avatar_url")
+          .eq("id", relationship.partnerId)
+          .maybeSingle();
+        partnerProfile =
+          pp ?? {
+            id: relationship.partnerId,
+            username: relationship.partnerUsername ?? "",
+            display_name: relationship.partnerDisplayName,
+            avatar_url: null,
+          };
+      }
       return {
         me,
         profile: p,
+        relationship,
+        partnerProfile,
         posts: (posts?.data ?? []) as PostRow[],
         isFollowing: followingSet.has(p.id),
         isMutual: followingSet.has(p.id) && followersSet.has(p.id),
@@ -376,6 +402,26 @@ function ProfilePage() {
                 </div>
               </div>
             </div>
+            {data.relationship && (
+              <div className="mt-3">
+                {data.relationship.status === "single" ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                    💔 Single
+                  </span>
+                ) : data.partnerProfile ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-pink-100 px-3 py-1 text-xs font-medium text-pink-700 dark:bg-pink-950/30 dark:text-pink-300">
+                    💞 In a relationship with{" "}
+                    <Link
+                      to="/u/$username"
+                      params={{ username: data.partnerProfile.username }}
+                      className="font-semibold hover:underline"
+                    >
+                      @{data.partnerProfile.username}
+                    </Link>
+                  </span>
+                ) : null}
+              </div>
+            )}
             {data.profile.bio && <p className="mt-3 text-sm">{data.profile.bio}</p>}
             {data.favoriteGames && data.favoriteGames.length > 0 && !editingGames && (
               <div className="mt-3 flex flex-wrap gap-2">

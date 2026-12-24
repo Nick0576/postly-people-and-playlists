@@ -17,6 +17,8 @@ export type Profile = {
   last_seen: string | null;
   is_online: boolean;
   profile_view_history_enabled: boolean;
+  relationship_status?: string | null;
+  partner_id?: string | null;
 };
 
 export type Story = {
